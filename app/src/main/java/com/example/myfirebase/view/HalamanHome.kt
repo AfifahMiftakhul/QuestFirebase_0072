@@ -177,23 +177,30 @@ fun DaftarSiswa(
     onSiswaClick: (Siswa) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    LazyColumn(
-        modifier = modifier
-    ) {
-        items(
-            items = itemSiswa,
-            key = { it.id }
-        ) { person ->
-            ItemSiswa(
-                siswa = person,
-                modifier = Modifier
-                    .padding(
-                        dimensionResource(R.dimen.padding_small)
-                    )
-                    .clickable {
-                        onSiswaClick(person)
-                    }
-            )
+    if (itemSiswa.isEmpty()) {
+        Text(
+            text = stringResource(R.string.deskripsi_no_item),
+            modifier = Modifier.padding(16.dp)
+        )
+    } else {
+        LazyColumn(
+            modifier = modifier
+        ) {
+            items(
+                items = itemSiswa,
+                key = { "${it.id}_${it.nama}" }
+            ) { person ->
+                ItemSiswa(
+                    siswa = person,
+                    modifier = Modifier
+                        .padding(
+                            dimensionResource(R.dimen.padding_small)
+                        )
+                        .clickable {
+                            onSiswaClick(person)
+                        }
+                )
+            }
         }
     }
 }

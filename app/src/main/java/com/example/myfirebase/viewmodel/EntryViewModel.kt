@@ -8,7 +8,6 @@ import com.example.myfirebase.modeldata.DetailSiswa
 import com.example.myfirebase.modeldata.UIStateSiswa
 import com.example.myfirebase.modeldata.toDataSiswa
 import com.example.myfirebase.repositori.RepositorySiswa
-import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
@@ -35,12 +34,14 @@ class EntryViewModel(
         )
     }
 
-    fun addSiswa() {
+    suspend fun addSiswa() {
         if (uiStateSiswa.isEntryValid) {
-            viewModelScope.launch {
+            try {
                 repositorySiswa.postDataSiswa(
                     uiStateSiswa.detailSiswa.toDataSiswa()
                 )
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
     }
