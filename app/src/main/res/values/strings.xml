@@ -1,5 +1,8 @@
+
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MyFirebase</string>
+    <string name="home_siswa">Data Siswa</string>
     <string name="entry_siswa">Tambah Siswa</string>
     <string name="back">back</string>
     <string name="nama">Nama Siswa*</string>
@@ -21,6 +24,5 @@
     <string name="loading">Loading..</string>
     <string name="attention">Perhatian !</string>
     <string name="tanya">Apakah yakin akan menghapus ini ?</string>
-    <string name="deskripsi_no_item">
-
+    <string name="deskripsi_no_item">Tidak ada data siswa.</string>
 </resources>
